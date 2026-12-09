@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>papoy.neet — Trusted Fashion Rental</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navIvory: '#F5F2EA', paper: '#EDE4D8', ink: '#261B15', muted: '#614F44', panel: '#E4D8C8', cardBg: '#F8F4ED', accent: '#8C583A', espresso: '#3B281E', sandLight: '#D8B49A' },
+          fontFamily: { sans: ['DM Sans', 'sans-serif'], editorial: ['Cormorant Garamond', 'serif'], mono: ['Space Mono', 'monospace'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .editorial { font-family: 'Cormorant Garamond', serif; } .mono { font-family: 'Space Mono', monospace; }
+    .hero-art { background: radial-gradient(ellipse at 82% 22%, rgba(216,180,154,.2), transparent 48%), radial-gradient(ellipse at 14% 85%, rgba(26,17,12,.72), transparent 55%), #3B281E; }
+    .product-image { filter: grayscale(.45); transition: filter .5s, transform .7s; }
+    .product-card:hover .product-image, .product-card.is-highlighted .product-image { filter: grayscale(0); transform: scale(1.05); }
+    .product-card { transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .product-card:hover, .product-card.is-highlighted { transform: translateY(-6px); border-color: #8C583A; background: #FCF9F4; }
+    .product-card.is-highlighted { box-shadow: 12px 12px 0 rgba(140,88,58,.28); outline: 2px solid #8C583A; }
+    .cat-btn.is-active { background: #3B281E; color: #F5F2EA; border-color: #3B281E; transform: translateY(-2px); }
+    .cat-btn.is-active .cat-num, .cat-btn.is-active .cat-desc { color: #D8B49A; }
+    .menu-open { display: flex !important; }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-ink selection:text-paper">
+  <nav class="fixed inset-x-0 top-0 z-50 border-b border-espresso/15 bg-navIvory/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 md:px-10">
+      <a href="#home" class="editorial text-2xl font-semibold tracking-[.22em] sm:text-3xl">papoy<span class="text-accent">.</span>neet</a>
+      <button id="menuButton" type="button" class="rounded border border-espresso/35 px-3 py-1.5 text-xs font-medium tracking-widest md:hidden">MENU</button>
+      <div id="navLinks" class="absolute left-0 top-full hidden w-full flex-col gap-4 border-b border-espresso/15 bg-navIvory px-6 py-5 text-xs font-medium uppercase tracking-[.22em] md:static md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
+        <a class="hover:text-accent" href="#home">Beranda</a>
+        <a class="hover:text-accent" href="#kategori">Kategori</a>
+        <a class="hover:text-accent" href="#katalog">Katalog</a>
+        <a class="hover:text-accent" href="#booking">Pemesanan</a>
+        <a class="hover:text-accent" href="#kontak">Kontak</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero-art flex min-h-[620px] items-end border-b border-espresso pt-28 text-paper sm:min-h-[700px]">
+    <div class="mx-auto grid w-full max-w-[1440px] gap-10 px-5 pb-20 md:grid-cols-[1.25fr_.75fr] md:items-end md:px-10 md:pb-24">
+      <div>
+        <p class="mono mb-5 text-[10px] font-bold uppercase tracking-[.35em] text-sandLight">Trusted Fashion Rental · 2026</p>
+        <h1 class="editorial text-5xl font-medium leading-[.94] sm:text-7xl lg:text-[6.5rem]">Luxury Looks,<br><em class="font-normal text-sandLight">Rental Prices.</em></h1>
+        <p class="mt-6 max-w-xl text-sm leading-7 text-[#E6DDD0]"><strong>papoy.neet</strong> menyediakan penyewaan busana terpercaya: clean outfit, pakaian adat, outfit pesta, hingga costume cosplay dengan perawatan higienis.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#kategori" class="border border-paper bg-paper px-6 py-3.5 text-[11px] font-bold uppercase tracking-[.2em] text-espresso transition hover:bg-transparent hover:text-paper">Jelajahi Kategori ↓</a>
+          <a href="#booking" class="border border-sandLight/60 bg-espresso/60 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[.2em] transition hover:border-paper">Booking Sekarang ↗</a>
+        </div>
+      </div>
+      <div class="hidden justify-self-end border-l border-paper/25 pl-6 md:block">
+        <p class="mono text-[10px] leading-7 tracking-[.18em] text-[#E6DDD0]/80">01 / CLEAN OUTFIT<br>02 / PAKAIAN ADAT<br>03 / OUTFIT PESTA<br>04 / COSTUME COSPLAY<br><span class="mt-2 block font-bold text-sandLight">HYGIENIC · STEAMED · READY</span></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="kategori" class="mx-auto max-w-[1440px] px-5 pt-20 md:px-10 md:pt-24">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-5">
+        <div><p class="mono text-[10px] font-bold uppercase tracking-[.3em] text-accent">Trusted Categories / 01</p><h2 class="editorial mt-2 text-4xl font-medium sm:text-6xl">Kategori Koleksi</h2></div>
+        <p class="text-xs text-muted sm:text-sm">Klik kategori untuk menyorot katalog terkait.</p>
+      </div>
+      <div id="categoryGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <button type="button" data-target="cat-clean" class="cat-btn flex flex-col justify-between rounded-sm border border-ink/20 bg-cardBg p-6 text-left transition hover:-translate-y-1 hover:border-ink"><span class="cat-num mono text-xs font-bold text-accent">01 / CATEGORY</span><div class="mt-7"><h3 class="editorial text-3xl font-semibold">Clean Outfit</h3><p class="cat-desc mt-1 text-xs text-muted">Siluet minimalis & smart-casual estetik.</p></div></button>
+        <button type="button" data-target="cat-adat" class="cat-btn flex flex-col justify-between rounded-sm border border-ink/20 bg-cardBg p-6 text-left transition hover:-translate-y-1 hover:border-ink"><span class="cat-num mono text-xs font-bold text-accent">02 / CATEGORY</span><div class="mt-7"><h3 class="editorial text-3xl font-semibold">Pakaian Adat</h3><p class="cat-desc mt-1 text-xs text-muted">Kebaya, beskap & wastra Nusantara.</p></div></button>
+        <button type="button" data-target="cat-pesta" class="cat-btn flex flex-col justify-between rounded-sm border border-ink/20 bg-cardBg p-6 text-left transition hover:-translate-y-1 hover:border-ink"><span class="cat-num mono text-xs font-bold text-accent">03 / CATEGORY</span><div class="mt-7"><h3 class="editorial text-3xl font-semibold">Outfit Pesta</h3><p class="cat-desc mt-1 text-xs text-muted">Evening gown, tuxedo & gala attire.</p></div></button>
+        <button type="button" data-target="cat-cosplay" class="cat-btn flex flex-col justify-between rounded-sm border border-ink/20 bg-cardBg p-6 text-left transition hover:-translate-y-1 hover:border-ink"><span class="cat-num mono text-xs font-bold text-accent">04 / CATEGORY</span><div class="mt-7"><h3 class="editorial text-3xl font-semibold">Costume Cosplay</h3><p class="cat-desc mt-1 text-xs text-muted">Karakter anime, game & aksesoris lengkap.</p></div></button>
+      </div>
+    </section>
+
+    <section id="katalog" class="mx-auto max-w-[1440px] scroll-mt-24 px-5 py-16 md:px-10 md:py-20">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-ink/15 pb-5">
+        <div><p class="mono text-[10px] font-bold uppercase tracking-[.3em] text-accent">Trusted Wardrobe / 02</p><h2 class="editorial mt-2 text-4xl font-medium sm:text-6xl">Featured Wardrobe</h2></div>
+        <span id="activeFilterLabel" class="mono hidden rounded-sm border border-accent/30 bg-accent/10 px-3 py-1.5 text-[10px] font-bold uppercase text-accent"></span>
+      </div>
+      <div id="catalogGrid" class="grid grid-cols-1 gap-7 sm:grid-cols-2 xl:grid-cols-4"></div>
+    </section>
+
+    <section id="booking" class="scroll-mt-20 border-y border-ink/15 bg-panel px-5 py-20 md:py-24">
+      <div class="mx-auto max-w-3xl">
+        <div class="text-center">
+          <p class="mono text-[10px] font-bold uppercase tracking-[.3em] text-accent">Step 03 · Reservasi Jadwal</p>
+          <h2 class="editorial mt-2 text-5xl font-medium sm:text-6xl">Form Pemesanan Rental</h2>
+          <p class="mx-auto mt-3 max-w-lg text-sm text-muted">Isi data penyewaan di bawah ini untuk konfirmasi ukuran dan pengiriman via WhatsApp.</p>
+        </div>
+        <form id="bookingForm" class="mt-9 rounded-sm border border-ink/20 bg-cardBg p-6 sm:p-9" novalidate>
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div><label for="fullName" class="mono text-[10px] font-bold uppercase tracking-[.2em] text-accent">Nama Lengkap *</label><input id="fullName" type="text" minlength="3" required placeholder="Contoh: Nadira Putri" class="mt-2 w-full border-b border-ink/30 bg-transparent py-2.5 text-sm focus:border-ink focus:outline-none"><p class="error-msg mt-1 hidden text-xs text-red-700">Minimal 3 karakter.</p></div>
+            <div><label for="phone" class="mono text-[10px] font-bold uppercase tracking-[.2em] text-accent">Nomor Handphone (WA) *</label><input id="phone" type="tel" pattern="^[0-9+\s-]{9,16}$" required placeholder="Contoh: 081234567890" class="mt-2 w-full border-b border-ink/30 bg-transparent py-2.5 text-sm focus:border-ink focus:outline-none"><p class="error-msg mt-1 hidden text-xs text-red-700">Nomor WA tidak valid.</p></div>
+            <div><label for="email" class="mono text-[10px] font-bold uppercase tracking-[.2em] text-accent">Alamat Email *</label><input id="email" type="email" required placeholder="nama@email.com" class="mt-2 w-full border-b border-ink/30 bg-transparent py-2.5 text-sm focus:border-ink focus:outline-none"><p class="error-msg mt-1 hidden text-xs text-red-700">Email tidak valid.</p></div>
+            <div><label for="bookingDate" class="mono text-[10px] font-bold uppercase tracking-[.2em] text-accent">Tanggal Booking *</label><input id="bookingDate" type="date" required class="mt-2 w-full border-b border-ink/30 bg-transparent py-2.5 text-sm focus:border-ink focus:outline-none"><p class="error-msg mt-1 hidden text-xs text-red-700">Pilih tanggal sewa.</p></div>
+            <div><label for="outfitChoice" class="mono text-[10px] font-bold uppercase tracking-[.2em] text-accent">Pilihan Outfit / Kategori *</label><select id="outfitChoice" required class="mt-2 w-full border-b border-ink/30 bg-transparent py-2.5 text-sm focus:border-ink focus:outline-none"><option value="">-- Pilih Outfit --</option></select><p class="error-msg mt-1 hidden text-xs text-red-700">Pilih outfit dahulu.</p></div>
+            <div><label for="expedition" class="mono text-[10px] font-bold uppercase tracking-[.2em] text-accent">Jasa Ekspedisi *</label><select id="expedition" required class="mt-2 w-full border-b border-ink/30 bg-transparent py-2.5 text-sm focus:border-ink focus:outline-none"><option value="">-- Pilih Pengiriman --</option><option value="JNE">JNE</option><option value="J&T Express">J&T Express</option><option value="SiCepat">SiCepat</option><option value="Kurir Instan (GoSend/Grab)">Kurir Instan (GoSend/Grab)</option><option value="Ambil di Toko papoy.neet">Ambil di Toko papoy.neet</option></select><p class="error-msg mt-1 hidden text-xs text-red-700">Pilih jasa ekspedisi.</p></div>
+          </div>
+          <div class="mt-8 text-center"><button type="submit" class="border border-ink bg-ink px-8 py-3.5 text-[11px] font-bold uppercase tracking-[.22em] text-paper transition hover:bg-transparent hover:text-ink">Konfirmasi Booking →</button></div>
+          <div id="bookingSuccess" role="status" class="mt-6 hidden rounded-sm border border-emerald-800/30 bg-emerald-950/10 p-4 text-sm text-emerald-950"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontak" class="hero-art border-t border-espresso px-5 pt-14 pb-9 text-paper md:px-10">
+    <div class="mx-auto grid max-w-[1440px] gap-10 border-b border-paper/15 pb-12 md:grid-cols-3">
+      <div><a href="#home" class="editorial text-3xl font-semibold tracking-[.22em]">papoy<span class="text-sandLight">.</span>neet</a><p class="mt-3 max-w-xs text-xs leading-6 text-[#E6DDD0]">Rental fashion terpercaya dengan standar kebersihan laundry uap & perawatan kain profesional.</p><p class="mono mt-4 text-[10px] font-bold text-sandLight">BUKA SETIAP HARI · 10.00 – 20.00 WIB</p></div>
+      <div><p class="mono text-[10px] font-bold uppercase tracking-[.28em] text-sandLight">Contact Person & Sosial Media</p><ul class="mt-3 space-y-2.5 text-sm"><li><span class="text-[#E6DDD0]">Contact Person:</span> <strong>Admin Papoy</strong></li><li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="hover:text-sandLight"><span class="mono rounded bg-sandLight px-1.5 py-0.5 text-[10px] font-bold text-espresso">WA</span> +62 812-3456-7890</a></li><li><a href="https://instagram.com/papoy.neet" target="_blank" rel="noopener" class="hover:text-sandLight"><span class="mono rounded bg-sandLight px-1.5 py-0.5 text-[10px] font-bold text-espresso">IG</span> @papoy.neet</a></li></ul></div>
+      <div><p class="mono text-[10px] font-bold uppercase tracking-[.28em] text-sandLight">Alamat Toko Rental</p><address class="mt-3 not-italic text-sm leading-7 text-[#E6DDD0]"><strong class="text-paper">Studio papoy.neet</strong><br>Jl. Kemang Raya No. 42B, Lt. 2, Mampang Prapatan, Jakarta Selatan 12730</address></div>
+    </div>
+    <div class="mx-auto mt-7 flex max-w-[1440px] justify-between text-[#E6DDD0]/80"><span class="mono text-[10px] tracking-[.2em]">© 2026 PAPOY.NEET</span><span class="mono text-[10px] tracking-[.2em]">ALL RIGHTS RESERVED</span></div>
+  </footer>
+
+  <script>
+    const items = [
+      { id: 'cat-clean', num: '01 / CLEAN', cat: 'Clean Outfit', name: 'Cream Henley & Striped Trouser', price: 'Rp 135.000 / 3 hari', desc: 'Kaos lengan panjang waffle cream & celana panjang garis minimalis.', img: '1.jpeg' },
+      { id: 'cat-adat', num: '02 / ADAT', cat: 'Pakaian Adat', name: 'Kebaya Hitam & Kain Batik', price: 'Rp 220.000 / 3 hari', desc: 'Atasan hitam lengan panjang berdetail kancing & kain batik motif klasik.', img: '2.jpeg' },
+      { id: 'cat-pesta', num: '03 / PESTA', cat: 'Outfit Pesta', name: 'Burgundy Strapless Evening Gown', price: 'Rp 250.000 / 3 hari', desc: 'Gaun malam merah marun elegan dengan selendang leher & drapery rapi.', img: '3.jpeg' },
+      { id: 'cat-cosplay', num: '04 / COSPLAY', cat: 'Costume Cosplay', name: 'Blue Knight Fantasy Set', price: 'Rp 185.000 / 3 hari', desc: 'Kostum karakter biru-hitam beraksen armor, sarung tangan & properti lentera.', img: '4.jpeg' }
+    ];
+    const grid = document.getElementById('catalogGrid'), select = document.getElementById('outfitChoice'), label = document.getElementById('activeFilterLabel');
+    grid.innerHTML = items.map(i => {
+      const val = `${i.cat} — ${i.name} (${i.price})`;
+      select.insertAdjacentHTML('beforeend', `<option value="${val}">${i.cat} — ${i.name}</option>`);
+      return `<article id="${i.id}" class="product-card flex flex-col justify-between overflow-hidden rounded-sm border border-ink/20 bg-cardBg"><div class="relative h-[350px] overflow-hidden bg-panel"><span class="mono absolute left-0 top-0 z-10 bg-ink px-3 py-1.5 text-[9px] text-paper">${i.num}</span><img class="product-image h-full w-full object-cover object-top" src="${i.img}" alt="${i.name}" loading="lazy"></div><div class="p-5"><p class="mono text-[10px] font-bold uppercase text-accent">${i.cat}</p><h3 class="editorial mt-1 text-3xl font-semibold">${i.name}</h3><p class="mt-2 text-xs leading-6 text-muted">${i.desc}</p></div><div class="flex items-center justify-between border-t border-ink/15 px-5 py-4"><span class="mono text-xs font-bold">${i.price}</span><button type="button" data-outfit="${val}" class="pick-btn mono rounded-sm border border-ink bg-ink px-3 py-2 text-[10px] uppercase text-paper transition hover:bg-transparent hover:text-ink">Pilih Outfit ↗</button></div></article>`;
+    }).join('');
+
+    const cards = document.querySelectorAll('.product-card'), catBtns = document.querySelectorAll('.cat-btn');
+    catBtns.forEach(btn => btn.addEventListener('click', () => {
+      catBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      cards.forEach(c => c.classList.remove('is-highlighted'));
+      const target = document.getElementById(btn.dataset.target);
+      target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target?.classList.add('is-highlighted');
+      label.textContent = `SOROTAN: ${btn.querySelector('h3').textContent}`;
+      label.classList.remove('hidden');
+    }));
+    document.querySelectorAll('.pick-btn').forEach(btn => btn.addEventListener('click', () => {
+      select.value = btn.dataset.outfit;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }));
+    document.getElementById('menuButton').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('menu-open'));
+    document.getElementById('bookingDate').min = new Date().toISOString().split('T')[0];
+
+    const form = document.getElementById('bookingForm'), successBox = document.getElementById('bookingSuccess');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+      form.querySelectorAll('input, select').forEach(el => {
+        const ok = el.checkValidity();
+        el.nextElementSibling.classList.toggle('hidden', ok);
+        if (!ok) valid = false;
+      });
+      if (!valid) return successBox.classList.add('hidden');
+      const [name, phone, , date, outfit, exp] = [...form.querySelectorAll('input, select')].map(el => el.value.trim());
+      successBox.innerHTML = `<strong>✓ Reservasi Tercatat:</strong> Terima kasih <strong>${name}</strong>, sewa <strong>${outfit}</strong> tanggal <strong>${date}</strong> via <strong>${exp}</strong> akan dikonfirmasi ke WA <strong>${phone}</strong>.`;
+      successBox.classList.remove('hidden');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
